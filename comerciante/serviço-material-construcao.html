@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmácia Saúde - Medicamentos e Cuidados com a Saúde</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f9f9f9;
+        }
+
+        header {
+            background: #007bff;
+            color: #fff;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav h1 {
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ffc107;
+        }
+
+        .hero {
+            background: url('https://via.placeholder.com/1200x600?text=Pharmacy+Hero') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            margin-top: 70px;
+            flex-direction: column;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: #ffc107;
+            color: #333;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #e0a800;
+        }
+
+        section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about,
+        .products,
+        .services,
+        .contact,
+        .blog {
+            margin-bottom: 40px;
+        }
+
+        .about h2,
+        .products h2,
+        .services h2,
+        .contact h2,
+        .blog h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .product {
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .product img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .service {
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        form input,
+        form textarea,
+        form select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        footer {
+            background: #007bff;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+
+        .cart {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            display: none;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .cart.show {
+            display: block;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .quantity {
+            width: 40px;
+            text-align: center;
+            margin: 0 5px;
+        }
+
+        .search-bar {
+            max-width: 400px;
+            margin: 20px auto;
+            display: flex;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 5px 0 0 5px;
+            border: 1px solid #ccc;
+        }
+
+        .search-bar button {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-left: none;
+            border-radius: 0 5px 5px 0;
+            background: #ffc107;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h1>Farmácia Saúde</h1>
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#products">Produtos</a></li>
+                <li><a href="#services">Serviços</a></li>
+                <li><a href="#contact">Contato</a></li>
+                <li><a href="#" id="cartBtn">Carrinho</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="cart" id="cart">
+        <h3>Carrinho de Compras</h3>
+        <div id="cartItems"></div>
+        <button id="checkoutBtn" class="btn">Finalizar Compra</button>
+    </div>
+
+    <section id="home" class="hero">
+        <h2>Bem-vindo à Farmácia Saúde</h2>
+        <p>Seu parceiro em saúde e bem-estar. Medicamentos, cuidados pessoais e muito mais.</p>
+        <a href="#products" class="btn">Ver Produtos</a>
+    </section>
+
+    <section id="about" class="about">
+        <h2>Sobre Nós</h2>
+        <p>A Farmácia Saúde oferece produtos farmacêuticos de qualidade, com atendimento personalizado e orientação
+            profissional.</p>
+        <p>Nossa equipe de farmacêuticos está pronta para ajudar com conselhos e prescrições.</p>
+    </section>
+
+    <section id="products" class="products">
+        <h2>Nossos Produtos</h2>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar produto...">
+            <button id="searchBtn">Buscar</button>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <div class="product" data-name="Paracetamol 500mg">
+                <img src="https://via.placeholder.com/300x200?text=Paracetamol" alt="Paracetamol">
+                <h3>Paracetamol 500mg</h3>
+                <p>Analgésico e antitérmico. R$ 12,00/caixa</p>
+                <button class="btn add-to-cart" data-product="Paracetamol 500mg" data-price="12.00">Adicionar</button>
+            </div>
+            <div class="product" data-name="Vitamina C 1000mg">
+                <img src="https://via.placeholder.com/300x200?text=Vitamina+C" alt="Vitamina C">
+                <h3>Vitamina C 1000mg</h3>
+                <p>Suplemento para imunidade. R$ 25,00/frasco</p>
+                <button class="btn add-to-cart" data-product="Vitamina C 1000mg" data-price="25.00">Adicionar</button>
+            </div>
+            <div class="product" data-name="Shampoo Anticaspa">
+                <img src="https://via.placeholder.com/300x200?text=Shampoo" alt="Shampoo">
+                <h3>Shampoo Anticaspa</h3>
+                <p>Para cabelos saudáveis. R$ 18,00/unidade</p>
+                <button class="btn add-to-cart" data-product="Shampoo Anticaspa" data-price="18.00">Adicionar</button>
+            </div>
+            <div class="product" data-name="Creme Dental Branqueador">
+                <img src="https://via.placeholder.com/300x200?text=Creme+Dental" alt="Creme Dental">
+                <h3>Creme Dental Branqueador</h3>
+                <p>Para um sorriso perfeito. R$ 8,00/tubo</p>
+                <button class="btn add-to-cart" data-product="Creme Dental Branqueador"
+                    data-price="8.00">Adicionar</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <h2>Nossos Serviços</h2>
+        <div class="services-grid">
+            <div class="service">
+                <h3>Orientação Farmacêutica</h3>
+                <p>Consultas gratuitas com nossos farmacêuticos para dúvidas sobre medicamentos.</p>
+            </div>
+            <div class="service">
+                <h3>Entrega a Domicílio</h3>
+                <p>Entregamos medicamentos e produtos em sua casa com rapidez e segurança.</p>
+            </div>
+            <div class="service">
+                <h3>Testes Rápidos</h3>
+                <p>Realizamos testes de glicemia, pressão e outros no local.</p>
+            </div>
+            <div class="service">
+                <h3>Manipulação de Receitas</h3>
+                <p>Preparamos medicamentos personalizados sob prescrição médica.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="blog">
+        <h2>Blog de Saúde</h2>
+        <article>
+            <h3>5 Dicas para Manter a Imunidade em Dia</h3>
+            <p>Alimentação saudável, exercícios e cuidados preventivos...</p>
+            <a href="#" class="btn">Leia Mais</a>
+        </article>
+        <article>
+            <h3>Como Usar Medicamentos com Segurança</h3>
+            <p>Orientações essenciais sobre doses, horários e prescrições...</p>
+            <a href="#" class="btn">Leia Mais</a>
+        </article>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Entre em Contato</h2>
+        <form id="contactForm">
+            <label for="name">Nome:</label>
+            <input type="text" id="name" name="name" required>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <label for="phone">Telefone:</label>
+            <input type="tel" id="phone" name="phone">
+            <label for="subject">Assunto:</label>
+            <select id="subject" name="subject">
+                <option value="">Selecione</option>
+                <option value="consulta">Consulta Farmacêutica</option>
+                <option value="pedido">Fazer Pedido</option>
+                <option value="suporte">Suporte</option>
+                <option value="outro">Outro</option>
+            </select>
+            <label for="message">Mensagem:</label>
+            <textarea id="message" name="message" rows="5"></textarea>
+            <button type="submit" class="btn">Enviar</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Farmácia Saúde. Todos os direitos reservados.</p>
+        <p>Endereço: Rua da Saúde, 101, Cidade, Estado | Telefone: (11) 9999-8888 | Email: contato@farmaciasaude.com</p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('nav a').forEach(a => {
+            a.addEventListener('click', e => {
+                if (a.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Carrinho
+        let cart = [];
+        const cartEl = document.getElementById('cart');
+        const cartItemsEl = document.getElementById('cartItems');
+        const cartBtn = document.getElementById('cartBtn');
+
+        cartBtn.addEventListener('click', () => cartEl.classList.toggle('show'));
+
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const product = btn.dataset.product;
+                const price = parseFloat(btn.dataset.price);
+                const exist = cart.find(i => i.product === product);
+                if (exist) exist.qty += 1;
+                else cart.push({ product, price, qty: 1 });
+                updateCart();
+            });
+        });
+
+        function updateCart() {
+            cartItemsEl.innerHTML = '';
+            let total = 0;
+            cart.forEach((item, i) => {
+                total += item.price * item.qty;
+                const itemEl = document.createElement('div');
+                itemEl.className = 'cart-item';
+                itemEl.innerHTML = `
+                <span>${item.product}</span>
+                <div>
+                    <button onclick="removeItem(${i})">❌</button>
+                    <input type="number" class="quantity" value="${item.qty}" min="1" onchange="changeQty(${i}, this.value)">
+                    <span>R$ ${(item.price * item.qty).toFixed(2)}</span>
+                </div>
+            `;
+                cartItemsEl.appendChild(itemEl);
+            });
+            const totalEl = document.createElement('div');
+            totalEl.innerHTML = `<strong>Total: R$ ${total.toFixed(2)}</strong>`;
+            cartItemsEl.appendChild(totalEl);
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function changeQty(index, value) {
+            cart[index].qty = parseInt(value);
+            updateCart();
+        }
+
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (cart.length === 0) { alert('Carrinho vazio!'); return; }
+            alert(`Compra finalizada!\nTotal: R$ ${cart.reduce((a, b) => a + b.price * b.qty, 0).toFixed(2)}`);
+            cart = []; updateCart(); cartEl.classList.remove('show');
+        });
+
+        // Formulário
+        document.getElementById('contactForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            if (!name || !email) { alert('Preencha os campos obrigatórios.'); return; }
+            alert('Obrigado! Responderemos em breve.');
+            e.target.reset();
+        });
+
+        // Busca de produtos
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.products-grid .product').forEach(p => {
+                p.style.display = p.dataset.name.toLowerCase().includes(query) ? 'block' : 'none';
+            });
+        });
+
+        // Depoimentos com animação
+        const testimonials = ["Atendimento excelente!", "Produtos de qualidade.", "Entrega rápida e segura."];
+        let current = 0;
+        const testEl = document.createElement('div');
+        testEl.id = 'testimonials';
+        testEl.style.textAlign = 'center';
+        testEl.innerHTML = `<h2>Depoimentos</h2><p id="testText">${testimonials[current]}</p><button id="prev">Anterior</button><button id="next">Próximo</button>`;
+        document.querySelector('.contact').insertAdjacentElement('beforebegin', testEl);
+
+        document.getElementById('next').addEventListener('click', () => {
+            current = (current + 1) % testimonials.length;
+            document.getElementById('testText').textContent = testimonials[current];
+        });
+        document.getElementById('prev').addEventListener('click', () => {
+            current = (current - 1 + testimonials.length) % testimonials.length;
+            document.getElementById('testText').textContent = testimonials[current];
+        });
+    </script>
+</body>
+
+</html>

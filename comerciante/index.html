@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Comércio Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+            transition: 0.3s;
+        }
+
+        header,
+        nav,
+        section,
+        footer {
+            transition: 0.3s;
+        }
+
+        header {
+            padding: 30px;
+            color: #fff;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background: #555;
+            padding: 10px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            margin: 5px 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .style-buttons {
+            text-align: center;
+            padding: 10px;
+            background: #eee;
+        }
+
+        .style-buttons button {
+            margin: 5px;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .style-buttons button:hover {
+            opacity: 0.8;
+        }
+
+        section {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .products,
+        .gallery,
+        .testimonials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .product-card,
+        .testimonial-card,
+        .gallery img {
+            background: #f2f2f2;
+            border-radius: 8px;
+            padding: 15px;
+            width: 220px;
+            text-align: center;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .product-card img,
+        .gallery img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+        }
+
+        .btn-contact {
+            display: inline-block;
+            padding: 12px 25px;
+            margin-top: 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            color: #fff;
+        }
+
+        /* Temas base, cores iniciais */
+        .pet header {
+            background: #ff9800;
+        }
+
+        .pet nav {
+            background: #f57c00;
+        }
+
+        .pet .btn-contact {
+            background: #f57c00;
+        }
+
+        .pet footer {
+            background: #ff9800;
+        }
+
+        .mercado header {
+            background: #4caf50;
+        }
+
+        .mercado nav {
+            background: #388e3c;
+        }
+
+        .mercado .btn-contact {
+            background: #388e3c;
+        }
+
+        .mercado footer {
+            background: #4caf50;
+        }
+
+        .farm header {
+            background: #2196f3;
+        }
+
+        .farm nav {
+            background: #1976d2;
+        }
+
+        .farm .btn-contact {
+            background: #1976d2;
+        }
+
+        .farm footer {
+            background: #2196f3;
+        }
+
+        .academia header {
+            background: #9c27b0;
+        }
+
+        .academia nav {
+            background: #7b1fa2;
+        }
+
+        .academia .btn-contact {
+            background: #7b1fa2;
+        }
+
+        .academia footer {
+            background: #9c27b0;
+        }
+
+        .moda header {
+            background: #e91e63;
+        }
+
+        .moda nav {
+            background: #c2185b;
+        }
+
+        .moda .btn-contact {
+            background: #c2185b;
+        }
+
+        .moda footer {
+            background: #e91e63;
+        }
+
+        .cafe header {
+            background: #795548;
+        }
+
+        .cafe nav {
+            background: #5d4037;
+        }
+
+        .cafe .btn-contact {
+            background: #5d4037;
+        }
+
+        .cafe footer {
+            background: #795548;
+        }
+
+        .servicos header {
+            background: #607d8b;
+        }
+
+        .servicos nav {
+            background: #455a64;
+        }
+
+        .servicos .btn-contact {
+            background: #455a64;
+        }
+
+        .servicos footer {
+            background: #607d8b;
+        }
+    </style>
+</head>
+
+<body class="pet">
+
+    <header id="site-header">
+        <h1 id="site-title">[Nome do Estabelecimento]</h1>
+    </header>
+
+    <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#produtos">Produtos/Serviços</a>
+        <a href="#promocoes">Promoções</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#contato">Contato</a>
+    </nav>
+
+    <div class="style-buttons">
+        <button onclick="trocarModelo('pet')">Pet</button>
+        <button onclick="trocarModelo('mercado')">Mercado</button>
+        <button onclick="trocarModelo('farm')">Farmácia</button>
+        <button onclick="trocarModelo('academia')">Academia</button>
+        <button onclick="trocarModelo('moda')">Moda</button>
+        <button onclick="trocarModelo('cafe')">Café</button>
+        <button onclick="trocarModelo('servicos')">Serviços</button>
+    </div>
+
+    <section id="sobre">
+        <h2>Sobre Nós</h2>
+        <p id="sobre-text">Bem-vindo ao [Nome do Estabelecimento]! Oferecemos produtos e serviços de qualidade.</p>
+    </section>
+
+    <section id="produtos">
+        <h2>Produtos / Serviços</h2>
+        <div class="products" id="produtos-lista">
+            <div class="product-card"><img src="produto1.jpg">
+                <h3>Produto 1</h3>
+                <p>Descrição curta.</p>
+            </div>
+            <div class="product-card"><img src="produto2.jpg">
+                <h3>Produto 2</h3>
+                <p>Descrição curta.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="promocoes">
+        <h2>Promoções</h2>
+        <div class="products" id="promocoes-lista">
+            <div class="product-card">
+                <h3>Promoção 1</h3>
+                <p>Detalhes da promoção.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria">
+        <h2>Galeria</h2>
+        <div class="gallery" id="galeria-lista">
+            <img src="foto1.jpg">
+            <img src="foto2.jpg">
+        </div>
+    </section>
+
+    <section id="depoimentos">
+        <h2>Depoimentos</h2>
+        <div class="testimonials" id="depoimentos-lista">
+            <div class="testimonial-card">
+                <p>"Excelente serviço!"</p><strong>- Cliente 1</strong>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato">
+        <h2>Contato</h2>
+        <a href="https://wa.me/559999999999" class="btn-contact" id="contato-whatsapp">WhatsApp</a>
+        <a href="mailto:comercio@email.com" class="btn-contact" id="contato-email">Email</a>
+    </section>
+
+    <footer>
+        <p id="footer-text">&copy; 2025 [Nome do Estabelecimento]</p>
+    </footer>
+
+    <script>
+        // Dados diferentes por tipo de comércio
+        const modelos = {
+            pet: {
+                titulo: "Pet Shop - [Nome do Estabelecimento]",
+                sobre: "Cuidamos do seu melhor amigo! Rações, acessórios e serviços de banho e tosa.",
+                produtos: [
+                    { nome: "Ração Premium", desc: "Alimento completo para cães e gatos", img: "produto1.jpg" },
+                    { nome: "Brinquedos", desc: "Diversão garantida para seu pet", img: "produto2.jpg" }
+                ],
+                promocoes: [{ nome: "Banho + Tosa", desc: "Pacote especial para pets" }],
+                galeria: ["pet1.jpg", "pet2.jpg"],
+                depoimentos: [{ texto: "Meu cachorro adorou os produtos!", cliente: "Cliente A" }],
+                whatsapp: "https://wa.me/559999999001",
+                email: "pet@email.com"
+            },
+            mercado: {
+                titulo: "Mercadinho - [Nome do Estabelecimento]",
+                sobre: "Produtos frescos e de qualidade para o dia a dia da sua família.",
+                produtos: [
+                    { nome: "Frutas", desc: "Frescas e selecionadas", img: "produto1.jpg" },
+                    { nome: "Bebidas", desc: "Variedade de bebidas", img: "produto2.jpg" }
+                ],
+                promocoes: [{ nome: "Combo Café da Manhã", desc: "Pão + Café + Leite" }],
+                galeria: ["mercado1.jpg", "mercado2.jpg"],
+                depoimentos: [{ texto: "Sempre encontro produtos frescos!", cliente: "Cliente B" }],
+                whatsapp: "https://wa.me/559999999002",
+                email: "mercado@email.com"
+            },
+            farm: {
+                titulo: "Farmácia - [Nome do Estabelecimento]",
+                sobre: "Saúde e bem-estar ao seu alcance. Medicamentos, suplementos e atendimento especializado.",
+                produtos: [
+                    { nome: "Vitaminas", desc: "Suplementos para todas as idades", img: "farm1.jpg" },
+                    { nome: "Medicamentos", desc: "Produtos essenciais", img: "farm2.jpg" }
+                ],
+                promocoes: [{ nome: "Desconto em Genéricos", desc: "Até 20%" }],
+                galeria: ["farm1.jpg", "farm2.jpg"],
+                depoimentos: [{ texto: "Atendimento rápido e cordial!", cliente: "Cliente C" }],
+                whatsapp: "https://wa.me/559999999003",
+                email: "farmacia@email.com"
+            },
+            academia: {
+                titulo: "Academia - [Nome do Estabelecimento]",
+                sobre: "Treinos personalizados, acompanhamento profissional e estrutura completa.",
+                produtos: [
+                    { nome: "Mensalidade", desc: "Planos acessíveis", img: "academia1.jpg" },
+                    { nome: "Aulas de Yoga", desc: "Relaxamento e bem-estar", img: "academia2.jpg" }
+                ],
+                promocoes: [{ nome: "Plano Trimestral", desc: "Desconto especial" }],
+                galeria: ["academia1.jpg", "academia2.jpg"],
+                depoimentos: [{ texto: "Melhorei minha forma física rapidamente!", cliente: "Cliente D" }],
+                whatsapp: "https://wa.me/559999999004",
+                email: "academia@email.com"
+            },
+            moda: {
+                titulo: "Loja de Roupas - [Nome do Estabelecimento]",
+                sobre: "Tendências e estilo para todas as idades. Confira nossas novidades.",
+                produtos: [
+                    { nome: "Camisa", desc: "Casual e elegante", img: "moda1.jpg" },
+                    { nome: "Calça Jeans", desc: "Conforto e estilo", img: "moda2.jpg" }
+                ],
+                promocoes: [{ nome: "Liquidação", desc: "Até 50%" }],
+                galeria: ["moda1.jpg", "moda2.jpg"],
+                depoimentos: [{ texto: "Peças de excelente qualidade!", cliente: "Cliente E" }],
+                whatsapp: "https://wa.me/559999999005",
+                email: "moda@email.com"
+            },
+            cafe: {
+                titulo: "Café - [Nome do Estabelecimento]",
+                sobre: "Deliciosos cafés, lanches e ambiente aconchegante para você relaxar.",
+                produtos: [
+                    { nome: "Café Expresso", desc: "Sabor intenso", img: "cafe1.jpg" },
+                    { nome: "Bolo Caseiro", desc: "Feito com carinho", img: "cafe2.jpg" }
+                ],
+                promocoes: [{ nome: "Combo Café + Bolo", desc: "Preço especial" }],
+                galeria: ["cafe1.jpg", "cafe2.jpg"],
+                depoimentos: [{ texto: "Melhor café da cidade!", cliente: "Cliente F" }],
+                whatsapp: "https://wa.me/559999999006",
+                email: "cafe@email.com"
+            },
+            servicos: {
+                titulo: "Serviços - [Nome do Estabelecimento]",
+                sobre: "Prestamos serviços de qualidade para facilitar seu dia a dia.",
+                produtos: [
+                    { nome: "Limpeza", desc: "Serviço profissional", img: "servicos1.jpg" },
+                    { nome: "Jardinagem", desc: "Cuidados com seu espaço", img: "servicos2.jpg" }
+                ],
+                promocoes: [{ nome: "Pacote Mensal", desc: "Desconto especial" }],
+                galeria: ["servicos1.jpg", "servicos2.jpg"],
+                depoimentos: [{ texto: "Serviço rápido e eficiente!", cliente: "Cliente G" }],
+                whatsapp: "https://wa.me/559999999007",
+                email: "servicos@email.com"
+            }
+        };
+
+        function trocarModelo(tipo) {
+            const modelo = modelos[tipo];
+            document.body.className = tipo;
+            document.getElementById("site-title").innerText = modelo.titulo;
+            document.getElementById("sobre-text").innerText = modelo.sobre;
+
+            // Produtos
+            const prodContainer = document.getElementById("produtos-lista");
+            prodContainer.innerHTML = "";
+            modelo.produtos.forEach(p => {
+                prodContainer.innerHTML += `<div class="product-card"><img src="${p.img}" alt="${p.nome}"><h3>${p.nome}</h3><p>${p.desc}</p></div>`;
+            });
+
+            // Promoções
+            const promoContainer = document.getElementById("promocoes-lista");
+            promoContainer.innerHTML = "";
+            modelo.promocoes.forEach(p => {
+                promoContainer.innerHTML += `<div class="product-card"><h3>${p.nome}</h3><p>${p.desc}</p></div>`;
+            });
+
+            // Galeria
+            const galContainer = document.getElementById("galeria-lista");
+            galContainer.innerHTML = "";
+            modelo.galeria.forEach(img => {
+                galContainer.innerHTML += `<img src="${img}" alt="Imagem">`;
+            });
+
+            // Depoimentos
+            const depoContainer = document.getElementById("depoimentos-lista");
+            depoContainer.innerHTML = "";
+            modelo.depoimentos.forEach(d => {
+                depoContainer.innerHTML += `<div class="testimonial-card"><p>"${d.texto}"</p><strong>- ${d.cliente}</strong></div>`;
+            });
+
+            // Contato
+            document.getElementById("contato-whatsapp").href = modelo.whatsapp;
+            document.getElementById("contato-email").href = `mailto:${modelo.email}`;
+            document.getElementById("footer-text").innerText = `© 2025 ${modelo.titulo}`;
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RaçãoPet - Alimentação de Qualidade para Seu Pet</title>
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        header {
+            background: #4CAF50;
+            color: #fff;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav h1 {
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #FFC107;
+        }
+
+        .hero {
+            background: url('https://via.placeholder.com/1200x600?text=Pet+Food+Hero+Image') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            margin-top: 70px;
+            flex-direction: column;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: #FFC107;
+            color: #333;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #FF9800;
+        }
+
+        section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about,
+        .products,
+        .services,
+        .contact,
+        #blog,
+        #testimonials {
+            margin-bottom: 40px;
+        }
+
+        .about h2,
+        .products h2,
+        .services h2,
+        .contact h2,
+        #blog h2,
+        #testimonials h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .products-grid,
+        .services-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .products-grid {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .services-grid {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .product,
+        .service,
+        #blog article {
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .product img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        form input,
+        form textarea,
+        form select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+
+        .cart {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            display: none;
+        }
+
+        .cart.show {
+            display: block;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <h1>RaçãoPet</h1>
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#products">Produtos</a></li>
+                <li><a href="#services">Serviços</a></li>
+                <li><a href="#contact">Contato</a></li>
+                <li><a href="#" id="cartBtn">Carrinho</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="cart" id="cart">
+        <h3>Carrinho de Compras</h3>
+        <div id="cartItems"></div>
+        <button id="checkoutBtn" class="btn">Finalizar Compra</button>
+    </div>
+
+    <section id="home" class="hero">
+        <div>
+            <h2>Bem-vindo à RaçãoPet</h2>
+            <p>Oferecemos rações de alta qualidade para cães e gatos, com entrega rápida e preços acessíveis.</p>
+            <a href="#products" class="btn">Ver Produtos</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>Sobre Nós</h2>
+        <p>A RaçãoPet é especializada em alimentos para pets, focando na saúde e bem-estar dos animais. Trabalhamos com
+            marcas premium e oferecemos conselhos nutricionais para garantir que seu pet tenha uma vida saudável.</p>
+        <p>Nossa missão é fornecer produtos de qualidade, com transparência e compromisso com o cuidado animal.</p>
+    </section>
+
+    <section id="products" class="products">
+        <h2>Nossos Produtos</h2>
+        <div class="products-grid">
+            <div class="product">
+                <img src="https://via.placeholder.com/300x200?text=Racao+Cao+Premium" alt="Ração para Cão Premium">
+                <h3>Ração para Cão Premium</h3>
+                <p>R$ 89,90/kg</p>
+                <button class="btn add-to-cart" data-product="Ração para Cão Premium" data-price="89.90">Adicionar ao
+                    Carrinho</button>
+            </div>
+            <div class="product">
+                <img src="https://via.placeholder.com/300x200?text=Racao+Gato+Adulto" alt="Ração para Gato Adulto">
+                <h3>Ração para Gato Adulto</h3>
+                <p>R$ 79,90/kg</p>
+                <button class="btn add-to-cart" data-product="Ração para Gato Adulto" data-price="79.90">Adicionar ao
+                    Carrinho</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <h2>Nossos Serviços</h2>
+        <div class="services-grid">
+            <div class="service">
+                <h3>Entrega Rápida</h3>
+                <p>Entregamos em até 24 horas em sua região. Frete grátis para compras acima de R$ 100.</p>
+            </div>
+            <div class="service">
+                <h3>Consultoria Nutricional</h3>
+                <p>Agende uma consulta com nossos especialistas para orientações personalizadas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="blog"></section>
+
+    <section id="testimonials"></section>
+
+    <section id="contact" class="contact">
+        <h2>Entre em Contato</h2>
+        <form id="contactForm">
+            <label for="name">Nome:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="phone">Telefone:</label>
+            <input type="tel" id="phone" name="phone">
+
+            <label for="subject">Assunto:</label>
+            <select id="subject" name="subject">
+                <option value="">Selecione</option>
+                <option value="consulta">Consultoria Nutricional</option>
+                <option value="pedido">Fazer Pedido</option>
+                <option value="suporte">Suporte</option>
+                <option value="outro">Outro</option>
+            </select>
+
+            <label for="message">Mensagem:</label>
+            <textarea id="message" name="message" rows="5"></textarea>
+
+            <button type="submit" class="btn">Enviar</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 RaçãoPet. Todos os direitos reservados.</p>
+        <p>Endereço: Rua dos Pets, 456, Cidade, Estado | Telefone: (11) 9876-5432 | Email: contato@racaopet.com</p>
+    </footer>
+
+    <div class="modal" id="subscribeModal">
+        <div class="modal-content">
+            <h2>Assinar Ração Mensal</h2>
+            <p>Receba rações de qualidade todo mês com descontos exclusivos!</p>
+            <button class="btn" id="closeModal">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Cart
+        let cart = [];
+        const cartItemsEl = document.getElementById('cartItems');
+        const cartBtn = document.getElementById('cartBtn');
+        const cartEl = document.getElementById('cart');
+
+        cartBtn.addEventListener('click', () => { cartEl.classList.toggle('show'); });
+
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const product = btn.getAttribute('data-product');
+                const price = parseFloat(btn.getAttribute('data-price'));
+                cart.push({ product, price });
+                updateCart();
+            });
+        });
+
+        function updateCart() {
+            cartItemsEl.innerHTML = '';
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price;
+                const itemEl = document.createElement('div');
+                itemEl.className = 'cart-item';
+                itemEl.innerHTML = `<span>${item.product}</span><span>R$ ${item.price.toFixed(2)}</span>`;
+                cartItemsEl.appendChild(itemEl);
+            });
+            const totalEl = document.createElement('div');
+            totalEl.innerHTML = `<strong>Total: R$ ${total.toFixed(2)}</strong>`;
+            cartItemsEl.appendChild(totalEl);
+        }
+
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (cart.length === 0) { alert('Carrinho vazio!'); return; }
+            alert('Compra finalizada! Obrigado por escolher RaçãoPet.');
+            cart = [];
+            updateCart();
+            cartEl.classList.remove('show');
+        });
+
+        // Form
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Obrigado por entrar em contato! Responderemos em breve.');
+            this.reset();
+        });
+
+        // Testimonials
+        const testimonials = [
+            "Minha cachorra ama a ração da RaçãoPet! Saúde perfeita.",
+            "Entrega rápida e produtos de qualidade. Recomendo!",
+            "Consultoria nutricional ajudou muito com meu gato."
+        ];
+        let currentTestimonial = 0;
+        const testimonialElement = document.getElementById('testimonials');
+        testimonialElement.innerHTML = `
+            <h2>Depoimentos</h2>
+            <p id="testimonialText">${testimonials[currentTestimonial]}</p>
+            <button id="prevBtn" class="btn">Anterior</button>
+            <button id="nextBtn" class="btn">Próximo</button>
+        `;
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            document.getElementById('testimonialText').textContent = testimonials[currentTestimonial];
+        });
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+            document.getElementById('testimonialText').textContent = testimonials[currentTestimonial];
+        });
+
+        // Blog
+        const blogSection = document.getElementById('blog');
+        blogSection.innerHTML = `
+            <h2>Blog sobre Pets</h2>
+            <article>
+                <h3>Como Escolher a Melhor Ração para Seu Pet</h3>
+                <p>Considere a idade, raça e necessidades específicas do seu animal...</p>
+                <a href="#" class="btn">Leia Mais</a>
+            </article>
+            <article>
+                <h3>Benefícios de uma Alimentação Balanceada</h3>
+                <p>Uma dieta adequada previne doenças e mantém o pet ativo...</p>
+                <a href="#" class="btn">Leia Mais</a>
+            </article>
+        `;
+
+        // Subscription modal
+        const subscribeBtn = document.createElement('button');
+        subscribeBtn.textContent = 'Assinar Ração Mensal';
+        subscribeBtn.className = 'btn';
+        subscribeBtn.style.margin = '20px auto';
+        subscribeBtn.style.display = 'block';
+        document.querySelector('.hero').appendChild(subscribeBtn);
+
+        const modal = document.getElementById('subscribeModal');
+        const closeModal = document.getElementById('closeModal');
+
+        subscribeBtn.addEventListener('click', () => { modal.classList.add('show'); });
+        closeModal.addEventListener('click', () => { modal.classList.remove('show'); });
+
+        // Close modal on click outside
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('show');
+        });
+    </script>
+</body>
+
+</html>
